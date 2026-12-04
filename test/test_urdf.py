@@ -35,7 +35,6 @@ CMEXA_BASE_JOINTS = {'front_left_wheel_joint', 'front_right_wheel_joint',
 
 # Real hardware configurations that cmexa_base would currently reject.
 KNOWN_BROKEN_HARDWARE = {
-    'cmexamini': 'passes only 3 of the 7 hardware parameters cmexa_base requires',
     'diffbot': 'demo model: passes only 3 of the 7 hardware parameters cmexa_base requires',
 }
 
