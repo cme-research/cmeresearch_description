@@ -16,6 +16,11 @@
   <xacro:property name="wheel_radius" value="0.035" />
   <xacro:property name="wheel_width" value="0.015" />
   <xacro:property name="gear_ratio" value="1.0"/>
+  <!-- Stepper parameters; MUST match the cmeresearch_stepper_driver parameters
+       in cmeresearch_bringup/launch/cmexamini_diff.launch.py. -->
+  <xacro:property name="steps_per_revolution" value="200" />
+  <xacro:property name="step_resolution" value="8" />
+  <xacro:property name="max_step_vel" value="3000" />
 
   <xacro:property name="chassis_length" value="0.200" />
   <xacro:property name="chassis_width" value="0.130" />
