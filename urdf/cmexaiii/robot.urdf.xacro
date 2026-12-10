@@ -20,7 +20,7 @@
     <xacro:cmexaiii prefix="$(arg prefix)" />
 
     <!-- Add ros2_control -->
-    <xacro:cmexaiii_ros2_control name="cmexaiii" use_mock_hardware="$(arg use_mock_hardware)" prefix="$(arg prefix)"/>
+    <xacro:cmexaiii_ros2_control name="cmexa_base" use_mock_hardware="$(arg use_mock_hardware)" prefix="$(arg prefix)"/>
 
 
 </robot>

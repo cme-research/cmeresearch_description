@@ -24,6 +24,6 @@
 
   <!-- Add ros2_control -->
   <xacro:cmexa_ros2_control
-    name="Cmexa" use_mock_hardware="$(arg use_mock_hardware)" prefix="$(arg prefix)"/>
+    name="cmexa_base" use_mock_hardware="$(arg use_mock_hardware)" prefix="$(arg prefix)"/>
 
 </robot>
