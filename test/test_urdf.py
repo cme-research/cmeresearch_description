@@ -149,3 +149,14 @@ def test_cmexa_base_hardware_parameters(robot):
         assert int(float(params['step_resolution'])) in [2 ** i for i in range(9)]
     joints = {j.get('name') for j in block.findall('joint')}
     assert CMEXA_BASE_JOINTS <= joints, f'{robot}: cmexa_base needs {sorted(CMEXA_BASE_JOINTS)}'
+
+
+@pytest.mark.parametrize('robot', ['cmexa', 'cmexaiii', 'cmexamini'])
+def test_hardware_component_is_named_cmexa_base(robot):
+    """
+    Every AGV names its ros2_control component cmexa_base.
+
+    cmexa_base's node takes this name, so it decides the wheel topics
+    (/cmexa_base/<wheel>/...) that cmeresearch_bringup wires to the drivers.
+    """
+    assert expand(robot, False).find('ros2_control').get('name') == 'cmexa_base'
