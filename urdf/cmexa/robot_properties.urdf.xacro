@@ -49,10 +49,10 @@
        bolted into the M5 holes of the chassis top (chassis sketch at z=75: x +-115,
        y -140/0/140 and x +-50, y +-190). The scanners sit at the front-left and
        rear-right crossings of the profile centrelines, 60 mm inside the box edges.
-       Height above base_link: 0.174 lid top + 0.020 profile + 0.075 post
-       + ~0.020 scan plane above the scanner base - 0.025 base_link above ground.
+       Height: scan plane measured 0.180 m above the ground; base_link is
+       0.025 m above the ground (wheel axle 0.050 - wheel_radius/2).
        Yaw as on CMEXA III (same holder). -->
-  <xacro:property name="laser_z" value="0.264" />
+  <xacro:property name="laser_z" value="0.155" />
   <xacro:property name="laser_front_x" value="0.190" />
   <xacro:property name="laser_front_y" value="0.115" />
   <xacro:property name="laser_front_yaw" value="${-PI/4}" />
