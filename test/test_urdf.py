@@ -1,4 +1,8 @@
-"""Every robot model must expand with xacro into a consistent URDF.
+# Copyright 2026 CME Research
+# SPDX-License-Identifier: GPL-3.0-only
+
+"""
+Every robot model must expand with xacro into a consistent URDF.
 
 xacro resolves $(find cmeresearch_description) through the ament index, so these
 tests run against the *installed* package and also catch missing install rules.
@@ -7,9 +11,9 @@ tests run against the *installed* package and also catch missing install rules.
 import pathlib
 import xml.etree.ElementTree as ET
 
+from ament_index_python.packages import get_package_share_directory
 import pytest
 import xacro
-from ament_index_python.packages import get_package_share_directory
 
 PKG = 'cmeresearch_description'
 SHARE = pathlib.Path(get_package_share_directory(PKG))

@@ -12,13 +12,9 @@ find_package(ament_cmake REQUIRED)
 
 if(BUILD_TESTING)
     find_package(ament_lint_auto REQUIRED)
-    # the following line skips the linter which checks for copyrights
-    # comment the line when a copyright and license is added to all source files
+    # ament_copyright knows only GPL-3.0-or-later headers; our files carry
+    # SPDX-License-Identifier: GPL-3.0-only, checked by the CI workflow.
     set(ament_cmake_copyright_FOUND TRUE)
-    # the following line skips cpplint (only works in a git repo)
-    # comment the line when this package is in a git repo and when
-    # a copyright and license is added to all source files
-    set(ament_cmake_cpplint_FOUND TRUE)
     ament_lint_auto_find_test_dependencies()
 
     # xacro -> URDF consistency of every robot model (runs against the install space).
@@ -30,113 +26,113 @@ endif()
 
 
 install(FILES
- urdf/unicomini/unicomini.gazebo
- urdf/unicomini/unicomini.urdf.xacro
- urdf/unicomini/unicomini_properties.urdf.xacro
+  urdf/unicomini/unicomini.gazebo
+  urdf/unicomini/unicomini.urdf.xacro
+  urdf/unicomini/unicomini_properties.urdf.xacro
 
- DESTINATION share/${PROJECT_NAME}/urdf/unicomini/
+  DESTINATION share/${PROJECT_NAME}/urdf/unicomini/
 )
 
 install(FILES
- urdf/cmexa/robot.gazebo
- urdf/cmexa/robot.urdf.xacro
- urdf/cmexa/robot_properties.urdf.xacro
- urdf/cmexa/robot_description.urdf.xacro
- urdf/cmexa/robot_mecanum.ros2_control.xacro
+  urdf/cmexa/robot.gazebo
+  urdf/cmexa/robot.urdf.xacro
+  urdf/cmexa/robot_properties.urdf.xacro
+  urdf/cmexa/robot_description.urdf.xacro
+  urdf/cmexa/robot_mecanum.ros2_control.xacro
 
- DESTINATION share/${PROJECT_NAME}/urdf/cmexa/
+  DESTINATION share/${PROJECT_NAME}/urdf/cmexa/
 )
 
 install(FILES
- urdf/diffbot/diffbot.materials.xacro
- urdf/diffbot/diffbot.urdf.xacro
- urdf/diffbot/diffbot_description.urdf.xacro
- urdf/diffbot/diffbot.ros2_control.xacro
+  urdf/diffbot/diffbot.materials.xacro
+  urdf/diffbot/diffbot.urdf.xacro
+  urdf/diffbot/diffbot_description.urdf.xacro
+  urdf/diffbot/diffbot.ros2_control.xacro
 
- DESTINATION share/${PROJECT_NAME}/urdf/diffbot/
+  DESTINATION share/${PROJECT_NAME}/urdf/diffbot/
 )
 
 install(FILES
- urdf/cmexamini/robot.gazebo
- urdf/cmexamini/robot.urdf.xacro
- urdf/cmexamini/robot_properties.urdf.xacro
- urdf/cmexamini/robot_description.urdf.xacro
- urdf/cmexamini/robot_diff.ros2_control.xacro
+  urdf/cmexamini/robot.gazebo
+  urdf/cmexamini/robot.urdf.xacro
+  urdf/cmexamini/robot_properties.urdf.xacro
+  urdf/cmexamini/robot_description.urdf.xacro
+  urdf/cmexamini/robot_diff.ros2_control.xacro
 
- DESTINATION share/${PROJECT_NAME}/urdf/cmexamini/
+  DESTINATION share/${PROJECT_NAME}/urdf/cmexamini/
 )
 
 install(FILES
- urdf/cmexaiii/robot.gazebo
- urdf/cmexaiii/robot.urdf.xacro
- urdf/cmexaiii/robot_properties.urdf.xacro
- urdf/cmexaiii/robot_description.urdf.xacro
- urdf/cmexaiii/robot_mecanum.ros2_control.xacro
+  urdf/cmexaiii/robot.gazebo
+  urdf/cmexaiii/robot.urdf.xacro
+  urdf/cmexaiii/robot_properties.urdf.xacro
+  urdf/cmexaiii/robot_description.urdf.xacro
+  urdf/cmexaiii/robot_mecanum.ros2_control.xacro
 
- DESTINATION share/${PROJECT_NAME}/urdf/cmexaiii/
+  DESTINATION share/${PROJECT_NAME}/urdf/cmexaiii/
 )
 
 
 ## Mark other files for installation (e.g. launch and bag files, etc.)
 install(FILES
- urdf/materials.xacro
+  urdf/materials.xacro
 
- DESTINATION share/${PROJECT_NAME}/urdf/
+  DESTINATION share/${PROJECT_NAME}/urdf/
 )
 
 
 install(FILES
- meshes/unicomini/unicomini-base.stl
- meshes/unicomini/unicomini-wheel.stl
+  meshes/unicomini/unicomini-base.stl
+  meshes/unicomini/unicomini-wheel.stl
 
- DESTINATION share/${PROJECT_NAME}/meshes/unicomini/
+  DESTINATION share/${PROJECT_NAME}/meshes/unicomini/
 )
 
 install(FILES
- meshes/cmexa/cmexa-base.stl
- meshes/cmexa/cmexa-wheel.stl
+  meshes/cmexa/cmexa-base.stl
+  meshes/cmexa/cmexa-wheel.stl
 
- DESTINATION share/${PROJECT_NAME}/meshes/cmexa/
+  DESTINATION share/${PROJECT_NAME}/meshes/cmexa/
 )
 
 install(FILES
- meshes/cmexamini/cmexamini-base.stl
- meshes/cmexamini/cmexamini-wheel.stl
+  meshes/cmexamini/cmexamini-base.stl
+  meshes/cmexamini/cmexamini-wheel.stl
 
- DESTINATION share/${PROJECT_NAME}/meshes/cmexamini/
+  DESTINATION share/${PROJECT_NAME}/meshes/cmexamini/
 )
 
 
 install(FILES
- meshes/cmexaiii/cmexaiii-base.stl
- meshes/cmexaiii/cmexaiii-wheel.stl
+  meshes/cmexaiii/cmexaiii-base.stl
+  meshes/cmexaiii/cmexaiii-wheel.stl
 
- DESTINATION share/${PROJECT_NAME}/meshes/cmexaiii/
+  DESTINATION share/${PROJECT_NAME}/meshes/cmexaiii/
 )
 
 install(FILES
- launch/cmexaiii_mecanum.launch.py
- launch/cmexa_mecanum_description.launch.py
- launch/cmexamini_diff.launch.py
- launch/diffbot.launch.py
+  launch/cmexaiii_mecanum.launch.py
+  launch/cmexa_mecanum_description.launch.py
+  launch/cmexamini_diff.launch.py
+  launch/diffbot.launch.py
 
- DESTINATION share/${PROJECT_NAME}/launch/
+  DESTINATION share/${PROJECT_NAME}/launch/
 )
 
 install(FILES
- urdf/diffbot/diffbot.materials.xacro
- urdf/diffbot/diffbot.ros2_control.xacro
- urdf/diffbot/diffbot.urdf.xacro
- urdf/diffbot/diffbot_description.urdf.xacro
+  urdf/diffbot/diffbot.materials.xacro
+  urdf/diffbot/diffbot.ros2_control.xacro
+  urdf/diffbot/diffbot.urdf.xacro
+  urdf/diffbot/diffbot_description.urdf.xacro
 
- DESTINATION share/${PROJECT_NAME}/urdf/
+  DESTINATION share/${PROJECT_NAME}/urdf/
 )
 
 install(FILES
   rviz/diffbot.rviz
   rviz/diffbot_view.rviz
 
- DESTINATION share/${PROJECT_NAME}/rviz
+  DESTINATION share/${PROJECT_NAME}/rviz
 )
 # for simulation and testing
 install(FILES
