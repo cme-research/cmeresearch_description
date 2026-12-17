@@ -3,26 +3,19 @@
 This package contains URDF/Xacro descriptions for various robots developed by CME Robotics. It provides 3D models, physical properties, and controller configurations for simulation and visualization in ROS environments.
 
 
-# ROS Distro Support #
-
-
-|         |                                           melodic                                            |      noetic      |                  rolling                  |
-|:-------:|:--------------------------------------------------------------------------------------------:|:----------------:|:-----------------------------------------:|
-| Branch  | [`melodic_dev`](https://bitbucket.org/cme-robotics/cmeresearch_description/src/melodic_dev/) |                  |   [`rolling_dev`] |
-| Status  |                                          supported                                           |  not supported   |  supported |
-| Version |                                       no yet released                                        | not yet released |    not yet released |
-
-
-
-
 ## Robot Models
 
 The package includes the following robot models:
 
-- **CMEXA**: A small mecanum drive robot (0.2m x 0.13m x 0.15m) capable of holonomic motion.
-- **CMEXAIII**: An updated version of the CMEXA robot with similar mecanum drive capabilities.
-- **ASH**: A four-wheeled robot with a laser sensor.
-- **UnicoMini**: A compact mobile robot platform.
+- **CMEXA III** (`cmexaiii`): mecanum drive, the main robot.
+- **CMEXA Mini** (`cmexamini`): differential drive.
+- **CMEXA** (`cmexa`): the first, small mecanum robot (0.2m x 0.13m x 0.15m).
+- **UnicoMini** (`unicomini`): a compact mobile robot platform.
+- **diffbot**: ros2_control demo robot.
+
+ROS 2 Jazzy. The ros2_control block of the CMEXA robots uses the `cmexa_base`
+hardware plugin; its component name `cmexa_base` sets the wheel topics
+(`/cmexa_base/<wheel>/...`), which cmeresearch_bringup relies on.
 
 Each robot model includes:
 - URDF/Xacro description files
@@ -34,7 +27,7 @@ Each robot model includes:
 
 ### Prerequisites
 
-- ROS1 (melodiv) or ROS2 (rolling)
+- ROS 2 Jazzy
 - xacro package
 - robot_state_publisher package
 
@@ -43,7 +36,7 @@ Each robot model includes:
 1. Clone this repository into your ROS workspace:
    ```bash
    cd ~/ros2_ws/src
-   git clone https://github.com/cmerobotics/cmeresearch_description.git
+   git clone https://github.com/cme-research/cmeresearch_description.git
    ```
 
 2. Build the package:
@@ -81,19 +74,18 @@ The package includes Docker configurations for both amd64 and arm64v8 architectu
 
 To visualize a robot model in RViz:
 
-#### ROS1
-```bash
-roslaunch cmeresearch_description description.launch robot:=cmexa
-```
-
-#### ROS2
 ```bash
 ros2 launch cmeresearch_description cmexaiii_mecanum.launch.py gui:=true
 ```
 
-### Simulation
+### Tests
 
-The package includes Gazebo configurations for simulating the robots. Controllers are provided for the mecanum drive robots, allowing them to be controlled via the `/cmd_vel` topic.
+```bash
+colcon test --packages-select cmeresearch_description --ctest-args -LE linter --pytest-args -m "not linter"
+```
+
+`test/test_urdf.py` expands every robot's xacro and checks joints and the
+ros2_control block.
 
 ## License
 
@@ -113,5 +105,3 @@ Contributions to improve the robot descriptions or fix issues are welcome. Pleas
 For more information, please contact:
 - Email: info@cme-robotics.com
 - Website: https://cme-robotics.com
-
-Last updated: August 2, 2025
