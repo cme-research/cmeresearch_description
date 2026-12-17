@@ -89,7 +89,9 @@ ros2_control block.
 
 ## License
 
-This package is licensed under the GNU General Public License v3.0 (GPLv3). See the [LICENSE](LICENSE) file for details.
+GPL-3.0-only, see [LICENSE](LICENSE). `launch/diffbot.launch.py` and
+`launch/cmexamini_diff.launch.py` derive from ros2_control_demos and stay under
+Apache-2.0 ([LICENSE-Apache-2.0](LICENSE-Apache-2.0)).
 
 ## Contributing
 
