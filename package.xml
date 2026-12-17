@@ -8,7 +8,10 @@
     in ROS environments.
   </description>
   <maintainer email="info@cme-robotics.com">cmerobotics</maintainer>
-  <license>GPLv3</license>
+  <!-- launch/diffbot.launch.py and launch/cmexamini_diff.launch.py derive from
+       ros2_control_demos and keep their Apache-2.0 header (LICENSE-Apache-2.0). -->
+  <license>GPL-3.0-only</license>
+  <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
