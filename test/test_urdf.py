@@ -160,3 +160,27 @@ def test_hardware_component_is_named_cmexa_base(robot):
     (/cmexa_base/<wheel>/...) that cmeresearch_bringup wires to the drivers.
     """
     assert expand(robot, False).find('ros2_control').get('name') == 'cmexa_base'
+
+
+SCANNER_FRAMES = {'base_laser_front_left', 'base_laser_rear_right'}
+
+
+@pytest.mark.parametrize('robot', ['cmexa', 'cmexaiii'])
+def test_mecanum_robots_have_the_scanner_frames(robot):
+    """cmeresearch_bringup starts both ldlidar drivers with these frame_ids."""
+    links = {link.get('name') for link in expand(robot, False).findall('link')}
+    assert SCANNER_FRAMES <= links, f'{robot}: missing {sorted(SCANNER_FRAMES - links)}'
+
+
+def test_cmexa_has_the_cmexaiii_drive():
+    """
+    CMEXA runs the CMEXA III launch file and drivers; only the body differs.
+
+    Both must give cmexa_base the same parameters and joints.
+    """
+    def drive(robot):
+        block = expand(robot, False).find('ros2_control')
+        params = {p.get('name'): float(p.text) for p in block.findall('hardware/param')}
+        joints = sorted(j.get('name') for j in block.findall('joint'))
+        return params, joints
+    assert drive('cmexa') == drive('cmexaiii')
