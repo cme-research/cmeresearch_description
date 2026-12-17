@@ -18,14 +18,15 @@
 
   <link name="${prefix}chassis_link">
     <visual>
-      <origin xyz="${chassis_length/2} ${-chassis_width/2} 0" rpy="0 0 ${PI/2}" />
+      <!-- The mesh is centred on the box; turn its length onto x. -->
+      <origin xyz="0 0 ${chassis_center_z}" rpy="0 0 ${PI/2}" />
       <geometry>
         <mesh filename="package://cmeresearch_description/meshes/cmexa/cmexa-base.stl" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="dark_grey" />
     </visual>
     <collision>
-      <origin xyz="${chassis_length/2} ${chassis_width/2} ${chassis_height/2}"/>
+      <origin xyz="0 0 ${chassis_center_z}"/>
       <geometry>
         <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
       </geometry>

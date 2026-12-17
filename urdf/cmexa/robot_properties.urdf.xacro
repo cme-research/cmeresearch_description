@@ -28,9 +28,14 @@
   <xacro:property name="wheel_radius" value="0.050" />
   <xacro:property name="wheel_width" value="0.050" />
 
+  <!-- Chassis box (unico_parts chassis/cmexa_chassis_v0.3, drawing "Zusammenbau"):
+       500 x 350 x 150 mm, 24 mm ground clearance, 174 mm to the top of the lid. -->
   <xacro:property name="chassis_length" value="0.500" />
   <xacro:property name="chassis_width" value="0.350" />
-  <xacro:property name="chassis_height" value="0.300" />
+  <xacro:property name="chassis_height" value="0.150" />
+  <!-- Box centre above chassis_link (which sits wheel_radius/2 above base_link):
+       0.024 + 0.075 - 0.025 - 0.025 -->
+  <xacro:property name="chassis_center_z" value="0.049" />
   <xacro:property name="chassis_mass" value="0.3" />
 
   <xacro:property name="dummy_inertia" value="1e-09"/>
@@ -39,15 +44,20 @@
 
   <!-- LiDAR scanners (ldlidar), frames base_laser_front_left / base_laser_rear_right
        as on CMEXA III; dual_laser_merger merges them into /scan_combined.
-       Position relative to base_link in m, yaw in rad.
-       PROVISIONAL: front-left and rear-right chassis corners, facing outwards
-       diagonally like on CMEXA III. Replace with the measured mounting positions. -->
-  <xacro:property name="laser_z" value="0.18" />
-  <xacro:property name="laser_front_x" value="${chassis_length/2}" />
-  <xacro:property name="laser_front_y" value="${chassis_width/2}" />
+       Mount: the CMEXA III scanner holder (unico_parts chassis/cemax_laser_holder,
+       75 mm post, scanner centred over the post) on a rectangle of 20x20 profiles
+       bolted into the M5 holes of the chassis top (chassis sketch at z=75: x +-115,
+       y -140/0/140 and x +-50, y +-190). The scanners sit at the front-left and
+       rear-right crossings of the profile centrelines, 60 mm inside the box edges.
+       Height above base_link: 0.174 lid top + 0.020 profile + 0.075 post
+       + ~0.020 scan plane above the scanner base - 0.025 base_link above ground.
+       Yaw as on CMEXA III (same holder). -->
+  <xacro:property name="laser_z" value="0.264" />
+  <xacro:property name="laser_front_x" value="0.190" />
+  <xacro:property name="laser_front_y" value="0.115" />
   <xacro:property name="laser_front_yaw" value="${-PI/4}" />
-  <xacro:property name="laser_rear_x" value="${-chassis_length/2}" />
-  <xacro:property name="laser_rear_y" value="${-chassis_width/2}" />
+  <xacro:property name="laser_rear_x" value="-0.190" />
+  <xacro:property name="laser_rear_y" value="-0.115" />
   <xacro:property name="laser_rear_yaw" value="${3*PI/4}" />
 
 </robot>
