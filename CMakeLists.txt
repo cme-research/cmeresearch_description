@@ -9,7 +9,6 @@ endif()
 find_package(ament_cmake REQUIRED)
 # uncomment the following section in order to fill in
 # further dependencies manually.
-find_package(rosidl_default_generators REQUIRED)
 
 if(BUILD_TESTING)
     find_package(ament_lint_auto REQUIRED)
@@ -28,13 +27,7 @@ if(BUILD_TESTING)
 endif()
 
 ## Mark other files for installation (e.g. launch and bag files, etc.)
-install(FILES
- urdf/ash/ash_properties.urdf.xacro
- urdf/ash/ash.gazebo
- urdf/ash/ash.urdf.xacro
 
- DESTINATION share/${PROJECT_NAME}/urdf/ash/
-)
 
 install(FILES
  urdf/unicomini/unicomini.gazebo
@@ -91,12 +84,6 @@ install(FILES
  DESTINATION share/${PROJECT_NAME}/urdf/
 )
 
-install(FILES
- meshes/ash/ash-base.stl
- meshes/ash/ash-wheel.stl
-
- DESTINATION share/${PROJECT_NAME}/meshes/ash/
-)
 
 install(FILES
  meshes/unicomini/unicomini-base.stl
@@ -128,7 +115,6 @@ install(FILES
 )
 
 install(FILES
- launch/description.launch
  launch/cmexaiii_mecanum.launch.py
  launch/cmexa_mecanum_description.launch.py
  launch/cmexamini_diff.launch.py
