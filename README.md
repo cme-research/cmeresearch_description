@@ -13,7 +13,7 @@ The package includes the following robot models:
 - **UnicoMini** (`unicomini`): a compact mobile robot platform.
 - **diffbot**: ros2_control demo robot.
 
-ROS 2 Jazzy. The ros2_control block of the CMEXA robots uses the `cmexa_base`
+ROS 2 Jazzy. The ros2_control block of every model uses the `cmexa_base`
 hardware plugin; its component name `cmexa_base` sets the wheel topics
 (`/cmexa_base/<wheel>/...`), which cmeresearch_bringup relies on.
 
