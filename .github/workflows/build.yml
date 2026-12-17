@@ -31,4 +31,6 @@ jobs:
               }
             }
           rosdep-check: true
+          # cmexa_base (hardware plugin in the URDFs) is ours and not in rosdistro.
+          rosdep-skip-keys: cmexa_base
           package-name: cmeresearch_description
