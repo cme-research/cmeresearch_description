@@ -1,4 +1,5 @@
 # Copyright 2020 ros2_control Development Team
+# SPDX-License-Identifier: Apache-2.0
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -16,7 +17,7 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, RegisterEventHandler
 from launch.conditions import IfCondition
 from launch.event_handlers import OnProcessExit
-from launch.substitutions import Command, FindExecutable, PathJoinSubstitution, LaunchConfiguration
+from launch.substitutions import Command, FindExecutable, LaunchConfiguration, PathJoinSubstitution
 
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
@@ -27,85 +28,85 @@ def generate_launch_description():
     declared_arguments = []
     declared_arguments.append(
         DeclareLaunchArgument(
-            "gui",
-            default_value="true",
-            description="Start RViz2 automatically with this launch file.",
+            'gui',
+            default_value='true',
+            description='Start RViz2 automatically with this launch file.',
         )
     )
     declared_arguments.append(
         DeclareLaunchArgument(
-            "use_mock_hardware",
-            default_value="false",
-            description="Start robot with mock hardware mirroring command to its states.",
+            'use_mock_hardware',
+            default_value='false',
+            description='Start robot with mock hardware mirroring command to its states.',
         )
     )
 
     # Initialize Arguments
-    gui = LaunchConfiguration("gui")
-    use_mock_hardware = LaunchConfiguration("use_mock_hardware")
+    gui = LaunchConfiguration('gui')
+    use_mock_hardware = LaunchConfiguration('use_mock_hardware')
 
     # Get URDF via xacro
     robot_description_content = Command(
         [
-            PathJoinSubstitution([FindExecutable(name="xacro")]),
-            " ",
+            PathJoinSubstitution([FindExecutable(name='xacro')]),
+            ' ',
             PathJoinSubstitution(
-                [FindPackageShare("cmeresearch_description"), "urdf", "diffbot.urdf.xacro"]
+                [FindPackageShare('cmeresearch_description'), 'urdf', 'diffbot.urdf.xacro']
             ),
-            " ",
-            "use_mock_hardware:=",
+            ' ',
+            'use_mock_hardware:=',
             use_mock_hardware,
         ]
     )
-    robot_description = {"robot_description": robot_description_content}
+    robot_description = {'robot_description': robot_description_content}
 
     robot_controllers = PathJoinSubstitution(
         [
-            FindPackageShare("cmeresearch_description"),
-            "config",
-            "diffbot_controllers.yaml",
+            FindPackageShare('cmeresearch_description'),
+            'config',
+            'diffbot_controllers.yaml',
         ]
     )
     rviz_config_file = PathJoinSubstitution(
-        [FindPackageShare("cmeresearch_description"), "diffbot/rviz", "diffbot.rviz"]
+        [FindPackageShare('cmeresearch_description'), 'diffbot/rviz', 'diffbot.rviz']
     )
 
     control_node = Node(
-        package="controller_manager",
-        executable="ros2_control_node",
+        package='controller_manager',
+        executable='ros2_control_node',
         parameters=[robot_controllers],
-        output="both",
+        output='both',
     )
     robot_state_pub_node = Node(
-        package="robot_state_publisher",
-        executable="robot_state_publisher",
-        output="both",
+        package='robot_state_publisher',
+        executable='robot_state_publisher',
+        output='both',
         parameters=[robot_description],
     )
     rviz_node = Node(
-        package="rviz2",
-        executable="rviz2",
-        name="rviz2",
-        output="log",
-        arguments=["-d", rviz_config_file],
+        package='rviz2',
+        executable='rviz2',
+        name='rviz2',
+        output='log',
+        arguments=['-d', rviz_config_file],
         condition=IfCondition(gui),
     )
 
     joint_state_broadcaster_spawner = Node(
-        package="controller_manager",
-        executable="spawner",
-        arguments=["joint_state_broadcaster"],
+        package='controller_manager',
+        executable='spawner',
+        arguments=['joint_state_broadcaster'],
     )
 
     robot_controller_spawner = Node(
-        package="controller_manager",
-        executable="spawner",
+        package='controller_manager',
+        executable='spawner',
         arguments=[
-            "diffbot_base_controller",
-            "--param-file",
+            'diffbot_base_controller',
+            '--param-file',
             robot_controllers,
-            "--controller-ros-args",
-            "-r /diffbot_base_controller/cmd_vel:=/cmd_vel",
+            '--controller-ros-args',
+            '-r /diffbot_base_controller/cmd_vel:=/cmd_vel',
         ],
     )
 

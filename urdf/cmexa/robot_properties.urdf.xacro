@@ -9,28 +9,55 @@
   <!-- track = distance between wheels (y-direction)
        example: distance between wheel_front_right and wheel_front_left -->
   <xacro:property name="track" value="0.354" />
+  <xacro:property name="gear_ratio" value="5.0" />
+  <xacro:property name="steps_per_revolution" value="200.0" />
+  <!-- Bricklet microstep mode: must match SILENT_STEPPER_V2_STEP_RESOLUTION_*
+       configured in cmeresearch_stepper_driver. 8 = 1/8 step (8 microsteps per full step). -->
+  <xacro:property name="step_resolution" value="8" />
+  <!-- Per-wheel velocity ceiling in microsteps/s on the motor shaft. MUST match
+       the max_step_vel passed to cmeresearch_stepper_driver (see
+       cmexaiii_hardware.launch.py, which cmexa shares; currently 8000). cmexa_base uses this to
+       proportionally normalize the four mecanum wheel commands so combined
+       translation/rotation never over-drives two wheels while preserving the
+       commanded motion direction. -->
+  <xacro:property name="max_step_vel" value="8000" />
   <!-- vertical offset means height -->
   <xacro:property name="wheel_vertical_offset" value="0.01" />
   <xacro:property name="footprint_vertical_offset" value="0.025" />
 
-  <xacro:property name="wheel_radius" value="0.05" />
-  <xacro:property name="wheel_width" value="0.05" />
-  <xacro:property name="gear_ratio" value="5.0"/>
-  <xacro:property name="steps_per_revolution" value="200.0"/>
-  <!-- Bricklet microstep mode: must match SILENT_STEPPER_V2_STEP_RESOLUTION_*
-       configured in cmeresearch_stepper_driver. 8 = 1/8 step (8 microsteps per full step). -->
-  <xacro:property name="step_resolution" value="8"/>
+  <xacro:property name="wheel_radius" value="0.050" />
+  <xacro:property name="wheel_width" value="0.050" />
 
+  <!-- Chassis box (unico_parts chassis/cmexa_chassis_v0.3, drawing "Zusammenbau"):
+       500 x 350 x 150 mm, 24 mm ground clearance, 174 mm to the top of the lid. -->
   <xacro:property name="chassis_length" value="0.500" />
   <xacro:property name="chassis_width" value="0.350" />
-  <xacro:property name="chassis_height" value="0.300" />
+  <xacro:property name="chassis_height" value="0.150" />
+  <!-- Box centre above chassis_link (which sits wheel_radius/2 above base_link):
+       0.024 + 0.075 - 0.025 - 0.025 -->
+  <xacro:property name="chassis_center_z" value="0.049" />
   <xacro:property name="chassis_mass" value="0.3" />
 
   <xacro:property name="dummy_inertia" value="1e-09"/>
 
   <xacro:property name="mount_spacing" value="0.120" />
 
-  <xacro:property name="z_offset" value="-${chassis_height/2}" /> <!-- Space btw top of beam and the each joint -->
-  <xacro:property name="wheel_mass" value="0.3"/>
+  <!-- LiDAR scanners (ldlidar), frames base_laser_front_left / base_laser_rear_right
+       as on CMEXA III; dual_laser_merger merges them into /scan_combined.
+       Mount: the CMEXA III scanner holder (unico_parts chassis/cemax_laser_holder,
+       75 mm post, scanner centred over the post) on a rectangle of 20x20 profiles
+       bolted into the M5 holes of the chassis top (chassis sketch at z=75: x +-115,
+       y -140/0/140 and x +-50, y +-190). The scanners sit at the front-left and
+       rear-right crossings of the profile centrelines, 60 mm inside the box edges.
+       Height: scan plane measured 0.180 m above the ground; base_link is
+       0.025 m above the ground (wheel axle 0.050 - wheel_radius/2).
+       Yaw as on CMEXA III (same holder). -->
+  <xacro:property name="laser_z" value="0.155" />
+  <xacro:property name="laser_front_x" value="0.190" />
+  <xacro:property name="laser_front_y" value="0.115" />
+  <xacro:property name="laser_front_yaw" value="${-PI/4}" />
+  <xacro:property name="laser_rear_x" value="-0.190" />
+  <xacro:property name="laser_rear_y" value="-0.115" />
+  <xacro:property name="laser_rear_yaw" value="${3*PI/4}" />
 
 </robot>

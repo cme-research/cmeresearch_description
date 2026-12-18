@@ -1,4 +1,8 @@
-"""Every robot model must expand with xacro into a consistent URDF.
+# Copyright 2026 CME Research
+# SPDX-License-Identifier: GPL-3.0-only
+
+"""
+Every robot model must expand with xacro into a consistent URDF.
 
 xacro resolves $(find cmeresearch_description) through the ament index, so these
 tests run against the *installed* package and also catch missing install rules.
@@ -7,9 +11,9 @@ tests run against the *installed* package and also catch missing install rules.
 import pathlib
 import xml.etree.ElementTree as ET
 
+from ament_index_python.packages import get_package_share_directory
 import pytest
 import xacro
-from ament_index_python.packages import get_package_share_directory
 
 PKG = 'cmeresearch_description'
 SHARE = pathlib.Path(get_package_share_directory(PKG))
@@ -160,3 +164,27 @@ def test_hardware_component_is_named_cmexa_base(robot):
     (/cmexa_base/<wheel>/...) that cmeresearch_bringup wires to the drivers.
     """
     assert expand(robot, False).find('ros2_control').get('name') == 'cmexa_base'
+
+
+SCANNER_FRAMES = {'base_laser_front_left', 'base_laser_rear_right'}
+
+
+@pytest.mark.parametrize('robot', ['cmexa', 'cmexaiii'])
+def test_mecanum_robots_have_the_scanner_frames(robot):
+    """cmeresearch_bringup starts both ldlidar drivers with these frame_ids."""
+    links = {link.get('name') for link in expand(robot, False).findall('link')}
+    assert SCANNER_FRAMES <= links, f'{robot}: missing {sorted(SCANNER_FRAMES - links)}'
+
+
+def test_cmexa_has_the_cmexaiii_drive():
+    """
+    CMEXA runs the CMEXA III launch file and drivers; only the body differs.
+
+    Both must give cmexa_base the same parameters and joints.
+    """
+    def drive(robot):
+        block = expand(robot, False).find('ros2_control')
+        params = {p.get('name'): float(p.text) for p in block.findall('hardware/param')}
+        joints = sorted(j.get('name') for j in block.findall('joint'))
+        return params, joints
+    assert drive('cmexa') == drive('cmexaiii')
