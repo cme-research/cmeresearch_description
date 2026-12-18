@@ -17,21 +17,22 @@
   <xacro:property name="wheel_width" value="0.015" />
   <xacro:property name="gear_ratio" value="1.0"/>
   <!-- Stepper parameters; MUST match the cmeresearch_stepper_driver parameters
-       in cmeresearch_bringup/launch/cmexamini_diff.launch.py. -->
+       in cmeresearch_bringup/launch/cmexamini_hardware.launch.py. -->
   <xacro:property name="steps_per_revolution" value="200" />
   <xacro:property name="step_resolution" value="8" />
   <xacro:property name="max_step_vel" value="3000" />
 
-  <xacro:property name="chassis_length" value="0.200" />
-  <xacro:property name="chassis_width" value="0.130" />
-  <xacro:property name="chassis_height" value="0.150" />
+  <!-- Chassis box from the CAD (unico_mini_v0.10, cme cad/cmexa-mini):
+       axle distance 0.130 + 2 x 0.055 overhang long, 0.160 wide, from 0.025
+       below to 0.060 above the wheel axles. chassis_link sits at axle height. -->
+  <xacro:property name="chassis_length" value="0.240" />
+  <xacro:property name="chassis_width" value="0.160" />
+  <xacro:property name="chassis_height" value="0.085" />
+  <xacro:property name="chassis_center_z" value="0.0175" />
   <xacro:property name="chassis_mass" value="0.3" />
 
   <xacro:property name="dummy_inertia" value="1e-09"/>
 
-  <xacro:property name="mount_spacing" value="0.120" />
-
-  <xacro:property name="z_offset" value="-${chassis_height/2}" /> <!-- Space btw top of beam and the each joint -->
   <xacro:property name="wheel_mass" value="0.1"/>
 
 </robot>

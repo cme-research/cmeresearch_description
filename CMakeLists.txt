@@ -96,7 +96,6 @@ install(FILES
 )
 
 install(FILES
-  meshes/cmexamini/cmexamini-base.stl
   meshes/cmexamini/cmexamini-wheel.stl
 
   DESTINATION share/${PROJECT_NAME}/meshes/cmexamini/
